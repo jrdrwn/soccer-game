@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pocket Pitch — five-a-side soccer</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #0a1f12; min-height: 100%; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: #f8f9fa;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+  }
+  h1 { margin: 0 0 4px; font-size: 22px; letter-spacing: 1px; color: #ffd166; }
+  h1 span { color: #f8f9fa; font-weight: 400; font-size: 15px; }
+  .sub { margin: 0 0 10px; font-size: 13px; color: rgba(255,255,255,0.65); }
+  #pitch {
+    width: min(960px, 96vw);
+    aspect-ratio: 960 / 600;
+    border-radius: 12px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.55);
+    background: #1e7a38;
+    touch-action: none;
+  }
+  .controls { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; justify-content: center; }
+  .controls button {
+    font: inherit; font-weight: 600; cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.25); border-radius: 10px;
+    background: rgba(255,255,255,0.1); color: #fff; padding: 8px 14px;
+  }
+  .controls button:hover { background: rgba(255,255,255,0.2); }
+  /* Touch buttons: only on coarse-pointer devices (phones/tablets). */
+  .touchbar { display: none; gap: 10px; margin-top: 10px; }
+  .touchbar button {
+    font: inherit; font-size: 18px; font-weight: 700; cursor: pointer;
+    border: none; border-radius: 50%; width: 76px; height: 76px;
+    background: #ffd166; color: #1a1a1a;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.35);
+  }
+  .touchbar button:active { transform: translateY(3px); box-shadow: none; }
+  @media (pointer: coarse) {
+    .touchbar { display: flex; }
+  }
+  .keys { margin-top: 10px; font-size: 12px; color: rgba(255,255,255,0.55); text-align: center; }
+</style>
+</head>
+<body>
+  <h1>POCKET PITCH <span>— five-a-side soccer</span></h1>
+  <p class="sub">Ember FC vs Azure United &middot; two minutes, winner takes the derby</p>
+  <canvas id="pitch" width="960" height="600"></canvas>
+  <div class="controls">
+    <button id="btn-mute" type="button">🔊 Sound on</button>
+  </div>
+  <div class="touchbar">
+    <button id="btn-pass" type="button">PASS</button>
+    <button id="btn-shoot" type="button">SHOOT</button>
+    <button id="btn-sprint" type="button">SPRINT</button>
+  </div>
+  <p class="keys">WASD / arrows move &middot; Shift sprint &middot; X pass &middot; hold Space, release to shoot — aim with &uarr; &darr; while charging &middot; click the pitch to pass there &middot; M mute</p>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
